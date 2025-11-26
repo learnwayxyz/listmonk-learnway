@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  listmonk:
+    build: .
+    ports:
+      - "9000:9000"
+    environment:
+      - TZ=Africa/Lagos
+    depends_on:
+      - db
+    restart: unless-stopped
+
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: listmonk
+      POSTGRES_PASSWORD: listmonk
+      POSTGRES_DB: listmonk
+    volumes:
+      - listmonk-data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  listmonk-data:

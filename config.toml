@@ -1,0 +1,51 @@
+[app]
+address = "0.0.0.0:9000"
+admin_username = "admin"
+admin_password = "changethis"
+
+# Database settings (Railway will provide via env vars)
+[db]
+host = "localhost"
+port = 5432
+user = "postgres"
+password = "postgres"
+database = "listmonk"
+ssl_mode = "disable"
+max_open = 25
+max_idle = 25
+max_lifetime = "300s"
+
+# SMTP settings for Resend
+[smtp]
+  [smtp.default]
+  enabled = true
+  host = "smtp.resend.com"
+  port = 587
+  auth_protocol = "login"
+  username = "resend"
+  password = "your_resend_api_key_here"
+  hello_hostname = ""
+  max_conns = 10
+  max_msg_retries = 2
+  idle_timeout = "15s"
+  wait_timeout = "5s"
+  tls_enabled = true
+  tls_skip_verify = false
+
+# Privacy settings
+[privacy]
+individual_tracking = false
+allow_blocklist = true
+allow_export = true
+allow_wipe = true
+exportable = ["profile", "subscriptions", "campaign_views", "link_clicks"]
+
+# Upload settings
+[upload]
+provider = "filesystem"
+filesystem_upload_path = "/listmonk/uploads"
+filesystem_upload_uri = "/uploads"
+
+# Bounce settings  
+[bounce]
+enabled = false
