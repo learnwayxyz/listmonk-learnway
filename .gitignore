@@ -1,4 +1,7 @@
 *.log
 uploads/
-config-private.toml
+listmonk.db
+config-local.toml
+.env
+.DS_Store
 
